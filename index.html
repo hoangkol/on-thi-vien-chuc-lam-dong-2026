@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Viên Chức Y Tế Lâm Đồng 2026 – Kỹ Thuật Xét Nghiệm</title>
+  <meta name="description" content="Cổng ôn tập thi tuyển Viên chức các đơn vị sự nghiệp trực thuộc Sở Y tế và Trạm Y tế tỉnh Lâm Đồng năm 2026. Chuyên sâu Kỹ thuật y hạng III (V.08.07.18) cùng bảng tra cứu 22 vị trí." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng để tới nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="menuToggle" class="icon-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="sidebar">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="mobile-title">Ôn Thi Viên Chức Lâm Đồng 2026</div>
+      <button id="themeToggleMobile" class="icon-btn" type="button" aria-label="Đổi giao diện sáng tối">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-header">
+        <div class="brand-meta">
+          <span class="brand-pill">Sở Y tế Lâm Đồng • 2026</span>
+          <span class="mono-code">V.08.07.18</span>
+        </div>
+        <h1 class="brand-title">Ôn Thi Viên Chức Y Tế</h1>
+        <p class="brand-sub">Chuyên sâu Cử nhân Kỹ thuật xét nghiệm y học &amp; tra cứu 22 vị trí</p>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-head">
+          <span>Tiến độ ôn tập</span>
+          <strong id="progressPercent" class="mono-num">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-foot">
+          <span id="progressCount" class="mono-num">0 / 0 mục</span>
+          <button id="resetProgressBtn" class="text-btn" type="button">Đặt lại</button>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Các phần ôn tập">
+        <button class="nav-item active" type="button" data-tab="overview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="nav-label">Tổng quan kỳ thi</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="vong1">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="nav-label">Vòng 1: Kiến thức chung &amp; A2</span>
+          <span class="nav-badge mono-num" id="badge-vong1">4</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="vong2-law">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l3-7 3 7a3 3 0 0 1-6 0z"/><path d="M15 14l3-7 3 7a3 3 0 0 1-6 0z"/></svg>
+          <span class="nav-label">Vòng 2: Pháp luật &amp; Đạo đức</span>
+          <span class="nav-badge mono-num" id="badge-vong2-law">3</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="vong2-lab">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5l-5 8.5A2 2 0 0 0 6.7 19.5h10.6a2 2 0 0 0 1.7-3L14 8V3"/><path d="M7.5 14h9"/></svg>
+          <span class="nav-label">Vòng 2: Chuyên môn XN</span>
+          <span class="nav-badge mono-num" id="badge-vong2-lab">2</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="practice">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="nav-label">Trắc nghiệm Vòng 1</span>
+          <span class="nav-badge mono-num" id="badge-practice">50</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="essay-interview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Tự luận &amp; Phỏng vấn V2</span>
+          <span class="nav-badge mono-num" id="badge-ei">32</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="directory">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span class="nav-label">Tra cứu 22 vị trí</span>
+          <span class="nav-badge mono-num">22</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="doc-link" href="docs/TB_Danh_muc_tai_lieu_thi_tuyen_vien_chuc_Lam_Dong_2026.pdf" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Thông báo gốc (PDF)</span>
+        </a>
+        <button id="themeToggle" class="theme-btn" type="button">
+          <svg class="icon" id="themeIconSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">Giao diện tối</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content">
+      <div class="topbar">
+        <div class="search-box">
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="globalSearch"
+            placeholder="Tìm điều luật, quy trình, câu hỏi, mã chức danh... (Ctrl + K)"
+            autocomplete="off"
+            aria-label="Tìm kiếm toàn bộ tài liệu ôn tập"
+          />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="Xóa tìm kiếm">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button id="printBtn" class="outline-btn" type="button" title="In hoặc xuất PDF phần đang xem">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>In trang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Results -->
+      <section id="searchResultsSection" class="content-section hidden" aria-live="polite"></section>
+
+      <!-- Views -->
+      <section id="tab-overview" class="content-section"></section>
+      <section id="tab-vong1" class="content-section hidden"></section>
+      <section id="tab-vong2-law" class="content-section hidden"></section>
+      <section id="tab-vong2-lab" class="content-section hidden"></section>
+      <section id="tab-practice" class="content-section hidden"></section>
+      <section id="tab-essay-interview" class="content-section hidden"></section>
+      <section id="tab-directory" class="content-section hidden"></section>
+    </main>
+  </div>
+
+  <button id="scrollTopBtn" class="scroll-top hidden" type="button" aria-label="Cuộn lên đầu trang">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <script src="data-vong1.js"></script>
+  <script src="data-vong2.js"></script>
+  <script src="data-practice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
