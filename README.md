@@ -23,3 +23,4 @@ Trang web tĩnh tổng hợp tài liệu, đề cương trọng tâm, bài luy�
    - 50 câu trắc nghiệm Vòng 1 (30 câu Kiến thức chung + 20 câu Tiếng Anh A2) với chế độ Luyện tập và Thi thử bấm giờ.
    - 12 đề tự luận trọng tâm (dạng 4 câu / 180 phút) và 20 thẻ lật Phỏng vấn tình huống theo Thông tư `24/2026/TT-BNV`.
 5. **Bảng tra cứu 22 vị trí việc làm** theo Thông báo danh mục tài liệu của Sở Y tế tỉnh Lâm Đồng kèm PDF gốc tại `docs/TB_Danh_muc_tai_lieu_thi_tuyen_vien_chuc_Lam_Dong_2026.pdf`.
+6. **Thư viện Luật gốc & So sánh song song (`docs/luat-goc/`):** 8 tệp Markdown văn bản gốc/trích lục chuẩn theo phạm vi ôn thi, chế độ đối chiếu 2 cột (Tóm tắt ôn thi ↔ Luật gốc), tải file `.md` và 5 bảng so sánh các điểm dễ nhầm.

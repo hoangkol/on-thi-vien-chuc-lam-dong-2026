@@ -544,12 +544,13 @@ window.LAM_DONG_DATA.essayQuestions = [
   {
     id: "es8",
     source: "Thông tư 49/2018/TT-BYT",
-    question: "Phân tích nhiệm vụ của Kỹ thuật viên trưởng (Điều 13) và Kỹ thuật viên xét nghiệm (Điều 14) theo Chương III Thông tư 49/2018/TT-BYT.",
+    question: "Phân tích nhiệm vụ của Kỹ thuật viên trưởng (Điều 13) và Kỹ thuật viên xét nghiệm (Điều 14, đặc biệt Khoản 9 đối với trình độ đại học trở lên) theo Chương III Thông tư 49/2018/TT-BYT.",
     outline: [
       "KTV trưởng (Điều 13): Giúp Trưởng khoa lập lịch trực, phân công công việc; quản lý vật tư tiêu hao, hóa chất, thuốc thử, lịch bảo trì TBYT; trực tiếp làm xét nghiệm, kiểm tra chất lượng hằng ngày; duy trì kỷ luật và ATSH.",
-      "KTV xét nghiệm (Điều 14): Tiếp nhận, kiểm tra, xử lý mẫu bệnh phẩm; thực hiện xét nghiệm chính xác theo SOP; vận hành, bảo quản máy móc được giao; ghi chép sổ sách/HIS-LIS; báo động kịp thời giá trị nguy kịch (critical values) cho bác sĩ lâm sàng."
+      "KTV xét nghiệm (Khoản 1–8 Điều 14): Lấy mẫu, chạy XN đúng quy trình; pha chế & kiểm tra thuốc thử; lĩnh/bảo quản dụng cụ hóa chất; chuẩn bị vật tư tiêu hao; thống kê lưu trữ kết quả và báo cáo Trưởng khoa khi có kết quả bất thường/nghi ngờ; trực và thực hiện nhiệm vụ khác.",
+      "Điểm đặc biệt cho KTV trình độ ĐẠI HỌC trở lên (Khoản 9 Điều 14): Thực hiện thêm 4 nhiệm vụ: (a) Kiểm tra lại kết quả XN trong phạm vi được phân công; (b) Ký kết quả XN trong phạm vi được phân công; (c) Tham gia hội chẩn, kiểm thảo tử vong khi được yêu cầu; (d) Tham gia hỗ trợ kỹ thuật, QLCL xét nghiệm cho tuyến dưới."
     ],
-    trap: "Đánh đồng quyền ký duyệt/biện luận kết quả (nhiệm vụ của Bác sĩ chuyên khoa xét nghiệm – Điều 12) sang cho KTV xét nghiệm."
+    trap: "Rất dễ mất điểm nếu quên Khoản 9 Điều 14 dành riêng cho Kỹ thuật viên xét nghiệm có trình độ đại học trở lên (được kiểm tra lại và ký kết quả xét nghiệm trong phạm vi phân công)."
   },
   {
     id: "es9",

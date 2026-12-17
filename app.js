@@ -26,7 +26,11 @@
     cardFlipped: false,
     dirGroup: "all",
     dirQuery: "",
-    eiSubTab: "essay"     // essay | interview
+    eiSubTab: "essay",    // essay | interview
+    origSubTab: "split",  // split | matrix
+    origDocId: "orig-luat-129",
+    origQuery: "",
+    origMobilePane: "original" // summary | original
   };
 
   let state = loadState();
@@ -127,7 +131,8 @@
     "vong2-lab",
     "practice",
     "essay-interview",
-    "directory"
+    "directory",
+    "originals"
   ]);
 
   let activeTab = "overview";
@@ -318,6 +323,14 @@
           <span class="tag-pill mono-num">22 vị trí</span>
           ${SVG.arrowRight}
         </div>
+        <div class="module-row" data-jump="originals">
+          <div class="module-row-info">
+            <div class="module-row-title">7. Thư viện Luật gốc, tải file Markdown &amp; So sánh song song</div>
+            <div class="module-row-sub">Đọc đối chiếu 2 cột (Tóm tắt ôn thi &harr; Nguyên văn luật gốc), tải 8 tệp .md và xem 5 bảng so sánh điểm dễ nhầm</div>
+          </div>
+          <span class="tag-pill accent mono-num">8 văn bản</span>
+          ${SVG.arrowRight}
+        </div>
       </div>
     `;
 
@@ -389,6 +402,11 @@
                   <p class="study-card-scope"><b>Phạm vi ôn tập:</b> ${escHtml(m.scope)}</p>
                 </div>
                 <div class="study-card-actions">
+                  ${(DATA.originalDocs || []).some((d) => d.linkedModuleId === m.id) ? `
+                    <button class="orig-link-btn" type="button" data-open-original="${m.id}">
+                      So sánh luật gốc
+                    </button>
+                  ` : ""}
                   <button
                     class="done-toggle ${isLearned ? "is-done" : ""}"
                     type="button"
@@ -415,7 +433,7 @@
 
     el.querySelectorAll("[data-toggle-card]").forEach((head) => {
       const handler = (e) => {
-        if (e.target.closest("[data-mark-learned]")) return;
+        if (e.target.closest("[data-mark-learned]") || e.target.closest("[data-open-original]")) return;
         const id = head.dataset.toggleCard;
         const curr = state.openCards[id] !== undefined ? state.openCards[id] : (modules[0]?.id === id);
         state.openCards[id] = !curr;
@@ -440,6 +458,21 @@
         updateProgressUI();
         renderStudySection(containerId, title, lead, modules);
         renderOverview();
+      });
+    });
+
+    el.querySelectorAll("[data-open-original]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const modId = btn.dataset.openOriginal;
+        const match = (DATA.originalDocs || []).find((d) => d.linkedModuleId === modId);
+        if (match) {
+          state.origDocId = match.id;
+          state.origSubTab = "split";
+          saveState();
+        }
+        switchTab("originals");
+        renderOriginals();
       });
     });
 
@@ -1010,6 +1043,16 @@
       }
     });
 
+    (DATA.originalDocs || []).forEach((doc) => {
+      const plain = `${doc.code} ${doc.title} ${doc.scope} ${stripHtml(doc.fullTextHtml)}`;
+      const idx = plain.toLowerCase().indexOf(ql);
+      if (idx !== -1) {
+        const start = Math.max(0, idx - 60);
+        const snippet = (start > 0 ? "..." : "") + plain.slice(start, idx + 140) + "...";
+        hits.push({ tab: "originals", badge: `Luật gốc • ${doc.code}`, title: doc.title, snippet, origId: doc.id });
+      }
+    });
+
     searchSec.innerHTML = `
       <div class="page-hero">
         <div class="hero-top" style="margin-bottom:0">
@@ -1023,7 +1066,7 @@
       ${hits.length === 0 ? `
         <div class="surface-card">Không có nội dung phù hợp. Hãy thử từ khóa ngắn hơn như <i>129/2025</i>, <i>AHG</i>, <i>Mia</i>, <i>07/2014</i> hoặc mã vị trí <i>V.08.07.18</i>.</div>
       ` : hits.slice(0, 40).map((h) => `
-        <article class="search-hit" data-hit-tab="${h.tab}" data-hit-mod="${h.modId || ""}">
+        <article class="search-hit" data-hit-tab="${h.tab}" data-hit-mod="${h.modId || ""}" data-hit-orig="${h.origId || ""}">
           <div class="study-card-meta">
             <span class="tag-pill accent">${escHtml(h.badge)}</span>
           </div>
@@ -1043,8 +1086,14 @@
       card.addEventListener("click", () => {
         const targetTab = card.dataset.hitTab;
         const modId = card.dataset.hitMod;
+        const origId = card.dataset.hitOrig;
         if (modId) {
           state.openCards[modId] = true;
+          saveState();
+        }
+        if (origId) {
+          state.origDocId = origId;
+          state.origSubTab = "split";
           saveState();
         }
         switchTab(targetTab);
@@ -1055,6 +1104,180 @@
           }, 80);
         }
       });
+    });
+  }
+
+  function highlightHtmlText(html, query) {
+    const q = (query || "").trim();
+    if (!q) return html;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const val = node.nodeValue;
+        if (regex.test(val)) {
+          regex.lastIndex = 0;
+          const span = document.createElement("span");
+          span.innerHTML = escHtml(val).replace(regex, "<mark>$1</mark>");
+          node.parentNode.replaceChild(span, node);
+        }
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "MARK") {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    };
+    walk(tmp);
+    return tmp.innerHTML;
+  }
+
+  // --- Render: Originals & Side-by-Side Comparison ---
+  function renderOriginals() {
+    const el = document.getElementById("tab-originals");
+    if (!el) return;
+
+    const docs = DATA.originalDocs || [];
+    const matrices = DATA.compareMatrix || [];
+    const selected = docs.find((d) => d.id === state.origDocId) || docs[0];
+    const linkedMod = getAllStudyModules().find((m) => m.id === selected?.linkedModuleId);
+    const q = state.origQuery || "";
+
+    el.innerHTML = `
+      <div class="page-hero">
+        <div class="hero-top">
+          <div>
+            <h2 class="page-title">Thư viện Luật gốc, Tải file &amp; So sánh song song</h2>
+            <p class="page-lead">
+              Đọc nguyên văn / trích lục chuẩn phạm vi ôn thi của <b>8 văn bản</b>, đối chiếu 2 cột giữa <i>Tóm tắt ôn thi</i> và <i>Luật gốc</i>, tải tệp Markdown về lưu trữ hoặc xem <b>5 bảng so sánh điểm dễ nhầm</b>.
+            </p>
+          </div>
+          <div class="filter-row">
+            <button class="chip-btn ${state.origSubTab === "split" ? "active" : ""}" type="button" data-origsub="split">Đọc &amp; So sánh song song (8 VB)</button>
+            <button class="chip-btn ${state.origSubTab === "matrix" ? "active" : ""}" type="button" data-origsub="matrix">5 Bảng đối chiếu dễ nhầm</button>
+          </div>
+        </div>
+      </div>
+
+      ${state.origSubTab === "split" && selected ? `
+        <div class="doc-selector-strip" role="tablist" aria-label="Chọn văn bản luật gốc">
+          ${docs.map((d) => `
+            <button
+              type="button"
+              class="chip-btn ${d.id === selected.id ? "active" : ""}"
+              data-select-orig="${d.id}"
+            >
+              <span class="mono-num">${escHtml(d.code)}</span> • ${escHtml(d.round)}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="compare-toolbar">
+          <input
+            type="search"
+            id="origSearchInput"
+            class="compare-search"
+            placeholder="Tìm điều khoản, từ khóa trong văn bản đang chọn (vd: Điều 14, Khoản 9, AHG, tập sự)..."
+            value="${escHtml(q)}"
+            aria-label="Tìm trong văn bản gốc đang chọn"
+          />
+          <div class="filter-row">
+            <a class="outline-btn" href="${escHtml(selected.filePath)}" target="_blank" rel="noopener">Mở file .md</a>
+            <a class="primary-btn" href="${escHtml(selected.filePath)}" download>Tải về .md</a>
+            <a class="outline-btn" href="${escHtml(selected.officialUrl)}" target="_blank" rel="noopener">Cổng VBPL</a>
+          </div>
+        </div>
+
+        <div class="mobile-pane-switch">
+          <button type="button" class="chip-btn ${state.origMobilePane === "summary" ? "active" : ""}" data-mpane="summary">Tóm tắt ôn thi</button>
+          <button type="button" class="chip-btn ${state.origMobilePane === "original" ? "active" : ""}" data-mpane="original">Văn bản luật gốc</button>
+        </div>
+
+        <div class="compare-split">
+          <section class="compare-pane ${state.origMobilePane === "original" ? "mobile-hidden" : ""}">
+            <div class="compare-pane-head">
+              <h3>Cột 1: Tóm tắt trọng tâm &amp; Bẫy thi</h3>
+              <span class="tag-pill">${escHtml(selected.round)}</span>
+            </div>
+            <div class="compare-pane-body">
+              ${linkedMod
+                ? `<p style="color:var(--text-secondary);font-style:italic;margin-top:0;">${escHtml(linkedMod.summary)}</p>${highlightHtmlText(linkedMod.html, q)}`
+                : `<p>Chưa có bản tóm tắt liên kết.</p>`}
+            </div>
+          </section>
+
+          <section class="compare-pane ${state.origMobilePane === "summary" ? "mobile-hidden" : ""}">
+            <div class="compare-pane-head">
+              <h3>Cột 2: Luật gốc / Trích lục chuẩn</h3>
+              <span class="mono-code">${escHtml(selected.code)}</span>
+            </div>
+            <div class="compare-pane-body">
+              <div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
+                <b>Phạm vi Lâm Đồng:</b> ${escHtml(selected.scope)}
+              </div>
+              ${highlightHtmlText(selected.fullTextHtml, q)}
+            </div>
+          </section>
+        </div>
+      ` : `
+        <div class="study-list">
+          ${matrices.map((m) => `
+            <article class="surface-card">
+              <h3 class="card-title" style="margin-bottom:12px;">${escHtml(m.title)}</h3>
+              <div class="table-scroll" style="margin:0;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      ${m.headers.map((h) => `<th>${escHtml(h)}</th>`).join("")}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${m.rows.map((r) => `
+                      <tr>
+                        ${r.map((cell, cIdx) => `<td>${cIdx === 0 ? `<b>${cell}</b>` : cell}</td>`).join("")}
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `}
+    `;
+
+    el.querySelectorAll("[data-origsub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.origSubTab = btn.dataset.origsub;
+        saveState();
+        renderOriginals();
+      });
+    });
+
+    el.querySelectorAll("[data-select-orig]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.origDocId = btn.dataset.selectOrig;
+        saveState();
+        renderOriginals();
+      });
+    });
+
+    el.querySelectorAll("[data-mpane]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.origMobilePane = btn.dataset.mpane;
+        saveState();
+        renderOriginals();
+      });
+    });
+
+    const origInput = document.getElementById("origSearchInput");
+    origInput?.addEventListener("input", (e) => {
+      state.origQuery = e.target.value;
+      saveState();
+      renderOriginals();
+      const refocused = document.getElementById("origSearchInput");
+      if (refocused) {
+        refocused.focus();
+        refocused.setSelectionRange(refocused.value.length, refocused.value.length);
+      }
     });
   }
 
@@ -1081,6 +1304,7 @@
     renderPractice();
     renderEssayAndInterview();
     renderDirectory();
+    renderOriginals();
     updateProgressUI();
   }
 
